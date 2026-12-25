@@ -1,0 +1,257 @@
+<view class="pair-page">
+  <view class="pair-head page-body" style="padding-top: {{layout.statusBarHeight + 8}}px; padding-right: {{layout.capsuleSpace}}px;">
+    <image class="brand-mark" src="/assets/icons/app-mark.png" mode="aspectFit" />
+    <view class="brand-text">
+      <text class="brand-name">耳语小窝</text>
+      <text class="brand-tag">把悄悄话，只说给你听</text>
+    </view>
+  </view>
+
+  <view wx:if="{{!ready}}" class="page-body pair-loading">
+    <view class="loading-art skeleton"></view>
+    <view class="loading-line loading-line-lg skeleton"></view>
+    <view class="loading-line skeleton"></view>
+    <view class="loading-card skeleton"></view>
+  </view>
+
+  <view wx:elif="{{step === 'waiting'}}" class="page-body page-enter waiting">
+    <view class="waiting-art-wrap">
+      <image class="waiting-art" src="/assets/illustrations/sealed-envelope.png" mode="widthFix" />
+    </view>
+    <view class="waiting-title">小窝已经建好啦</view>
+    <view class="waiting-sub">把邀请码发给 TA，等 TA 推门进来。</view>
+
+    <view class="code-card">
+      <view class="code-label">我们的小窝邀请码</view>
+      <view class="code-value">{{room.inviteCode}}</view>
+      <view class="code-hint">只发给最想邀请的那一个人</view>
+    </view>
+
+    <view class="waiting-actions">
+      <view
+        wx:if="{{isDemo}}"
+        class="primary-btn waiting-main-btn {{simulating ? 'is-disabled' : ''}}"
+        bindtap="handleSimulate"
+        hover-class="tap-hover"
+      >
+        <image class="btn-icon" src="/assets/icons/heart-white.png" mode="aspectFit" />
+        <text>{{simulating ? 'TA 正在推门…' : '模拟 TA 加入（预览）'}}</text>
+      </view>
+      <button wx:else class="primary-btn waiting-main-btn" open-type="share" hover-class="tap-hover">
+        <image class="btn-icon" src="/assets/icons/share-white.png" mode="aspectFit" />
+        <text>邀请 TA 来小窝</text>
+      </button>
+
+      <view wx:if="{{isDemo}}" class="waiting-second-row">
+        <view class="ghost-btn waiting-mini" bindtap="handleCopy" hover-class="tap-hover">
+          <image class="btn-icon" src="/assets/icons/copy.png" mode="aspectFit" />
+          <text>{{copied ? '已复制' : '复制邀请码'}}</text>
+        </view>
+        <button class="ghost-btn waiting-mini waiting-mini-gap" open-type="share" hover-class="tap-hover">
+          <image class="btn-icon" src="/assets/icons/share.png" mode="aspectFit" />
+          <text>邀请 TA</text>
+        </button>
+      </view>
+      <view wx:else class="waiting-second-row">
+        <view class="ghost-btn waiting-mini" bindtap="handleCopy" hover-class="tap-hover">
+          <image class="btn-icon" src="/assets/icons/copy.png" mode="aspectFit" />
+          <text>{{copied ? '已复制' : '复制邀请码'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="waiting-note">
+      <view class="pulse-dot"></view>
+      <text wx:if="{{isDemo}}">预览模式：模拟后 TA 会自动住进小窝</text>
+      <text wx:else>TA 加入后，会自动一起进入小窝</text>
+    </view>
+
+    <view wx:if="{{!isDemo}}" class="refresh-row" bindtap="handleRefresh" hover-class="tap-hover">
+      <image class="refresh-icon {{refreshing ? 'is-spinning' : ''}}" src="/assets/icons/refresh.png" mode="aspectFit" />
+      <text>{{refreshing ? '正在看看 TA 来了没…' : '没反应？点这里刷新'}}</text>
+    </view>
+
+    <view class="cancel-link" bindtap="handleCancelWaiting" hover-class="tap-hover">解散这个空小窝</view>
+  </view>
+
+  <block wx:else>
+    <view class="page-body page-enter pair-intro">
+      <view class="intro-art-wrap">
+        <image class="intro-art" src="/assets/illustrations/pair-hero.png" mode="widthFix" />
+      </view>
+      <view class="intro-title">给重要的 TA，
+留一个只属于你们的小窝</view>
+      <view class="intro-desc">没有广场，没有陌生人。
+写下的每一句悄悄话，只有对方能拆开。</view>
+    </view>
+
+    <view class="page-body pair-form">
+      <block wx:if="{{inviteContext && !inviteContext.valid}}">
+        <view class="state-card invalid-card">
+          <image class="state-art" src="/assets/illustrations/sealed-envelope.png" mode="aspectFit" />
+          <view class="state-title">这个邀请码暂时打不开</view>
+          <view class="state-desc">{{inviteContext.message || '可能已经失效，或者小窝已经住满啦。'}}</view>
+          <view class="state-actions">
+            <view class="primary-btn" bindtap="clearInvite" hover-class="tap-hover">自己建一个小窝</view>
+          </view>
+        </view>
+      </block>
+
+      <block wx:else>
+        <view wx:if="{{inviteContext && inviteContext.valid}}" class="invite-banner">
+          <image class="invite-avatar" src="/assets/avatars/avatar-{{inviteContext.creator.avatarKey}}.png" mode="aspectFill" />
+          <view class="invite-text">
+            <view class="invite-title">{{inviteContext.creator.nickname}} 邀请你加入小窝</view>
+            <view class="invite-sub">一份只属于两个人的悄悄话，正等着你</view>
+          </view>
+          <view class="invite-tag">{{inviteContext.relationLabel}}小窝</view>
+        </view>
+
+        <view class="form-card soft-card">
+          <view class="form-block">
+            <view class="field-head">
+              <text class="field-title">先认识一下你</text>
+              <text class="field-hint">选一个像你的小头像</text>
+            </view>
+            <view class="avatar-row">
+              <view
+                wx:for="{{avatars}}"
+                wx:key="key"
+                class="avatar-option {{avatarKey === item.key ? 'avatar-on' : ''}}"
+                data-key="{{item.key}}"
+                bindtap="handleAvatarTap"
+                hover-class="avatar-press"
+              >
+                <view class="avatar-ring">
+                  <image class="avatar-img" src="{{item.image}}" mode="aspectFill" />
+                  <view wx:if="{{avatarKey === item.key}}" class="avatar-check">
+                    <image src="/assets/icons/check-white.png" mode="aspectFit" />
+                  </view>
+                </view>
+                <text class="avatar-name">{{item.name}}</text>
+              </view>
+            </view>
+            <view class="input-wrap">
+              <input
+                class="text-input"
+                value="{{nickname}}"
+                maxlength="12"
+                placeholder="你的昵称（最多 12 个字）"
+                placeholder-style="color:#C3ADA6;"
+                confirm-type="done"
+                bindinput="handleNicknameInput"
+              />
+            </view>
+          </view>
+
+          <view class="form-divider"></view>
+
+          <block wx:if="{{inviteContext && inviteContext.valid}}">
+            <view class="invite-confirm">
+              <view class="invite-confirm-title">使用邀请码 {{inviteInput}}</view>
+              <view class="invite-confirm-sub">填好昵称和头像，就能加入 {{inviteContext.creator.nickname}} 的{{inviteContext.relationLabel}}小窝啦。</view>
+            </view>
+          </block>
+
+          <block wx:else>
+            <view class="route-tabs">
+              <view
+                class="route-tab {{mode === 'create' ? 'route-on' : ''}}"
+                data-mode="create"
+                bindtap="handleModeChange"
+                hover-class="avatar-press"
+              >建一个小窝</view>
+              <view
+                class="route-tab {{mode === 'join' ? 'route-on' : ''}}"
+                data-mode="join"
+                bindtap="handleModeChange"
+                hover-class="avatar-press"
+              >加入小窝</view>
+            </view>
+
+            <view wx:if="{{mode === 'create'}}" class="form-block">
+              <view class="field-head">
+                <text class="field-title">你们是——</text>
+                <text class="field-hint">会成为你们小窝的名字</text>
+              </view>
+              <view class="relation-row">
+                <view
+                  wx:for="{{relations}}"
+                  wx:key="key"
+                  class="relation-option {{relationType === item.key ? 'relation-on' : ''}}"
+                  data-key="{{item.key}}"
+                  bindtap="handleRelationTap"
+                  hover-class="avatar-press"
+                >
+                  <view class="relation-symbol">{{item.symbol}}</view>
+                  <view class="relation-label">{{item.label}}</view>
+                  <view class="relation-sub">{{item.subtitle}}</view>
+                </view>
+              </view>
+              <view class="relation-desc">{{relationDesc}}</view>
+            </view>
+
+            <view wx:else class="form-block">
+              <view class="field-head">
+                <text class="field-title">输入 TA 的邀请码</text>
+                <text class="field-hint">6 位字母或数字</text>
+              </view>
+              <view class="input-wrap join-input-wrap">
+                <input
+                  class="text-input code-input"
+                  value="{{inviteInput}}"
+                  maxlength="6"
+                  placeholder="例如 LOVE88"
+                  placeholder-style="color:#C3ADA6;"
+                  confirm-type="done"
+                  bindinput="handleInviteInput"
+                  bindconfirm="handleJoin"
+                />
+              </view>
+              <view wx:if="{{isDemo}}" class="demo-hint">预览模式下，输入任意 6 位字母或数字就能体验加入</view>
+            </view>
+          </block>
+        </view>
+
+        <view class="form-actions">
+          <view
+            wx:if="{{inviteContext && inviteContext.valid}}"
+            class="primary-btn main-cta {{submitting ? 'is-disabled' : ''}}"
+            bindtap="handleJoin"
+            hover-class="tap-hover"
+          >
+            <image class="btn-icon" src="/assets/icons/heart-white.png" mode="aspectFit" />
+            <text>{{submitting ? '正在推门进屋…' : '加入小窝，去见 TA'}}</text>
+          </view>
+          <block wx:elif="{{mode === 'join'}}">
+            <view
+              class="primary-btn main-cta {{submitting ? 'is-disabled' : ''}}"
+              bindtap="handleJoin"
+              hover-class="tap-hover"
+            >
+              <image class="btn-icon" src="/assets/icons/heart-white.png" mode="aspectFit" />
+              <text>{{submitting ? '正在推门进屋…' : '加入小窝，去见 TA'}}</text>
+            </view>
+            <view class="form-tip">输入 TA 发来的邀请码，就能住进同一个屋檐下</view>
+          </block>
+          <block wx:else>
+            <view
+              class="primary-btn main-cta {{submitting ? 'is-disabled' : ''}}"
+              bindtap="handleCreate"
+              hover-class="tap-hover"
+            >
+              <image class="btn-icon" src="/assets/icons/heart-white.png" mode="aspectFit" />
+              <text>{{submitting ? '正在布置小窝…' : '创建我们的小窝'}}</text>
+            </view>
+            <view class="form-tip">创建后会生成一个邀请码，发给 TA 就能住进来</view>
+          </block>
+        </view>
+
+        <view class="pair-privacy">
+          <image class="privacy-icon" src="/assets/icons/lock.png" mode="aspectFit" />
+          <text>不做广场、不设陌生人，每一句悄悄话只属于你们两个人</text>
+        </view>
+      </block>
+    </view>
+  </block>
+</view>

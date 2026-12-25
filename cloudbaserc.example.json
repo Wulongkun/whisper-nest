@@ -1,0 +1,46 @@
+{
+  "version": "2.0",
+  "envId": "你的云环境 ID",
+  "region": "ap-shanghai",
+  "functionRoot": "cloudfunctions",
+  "functions": [
+    {
+      "name": "room",
+      "type": "Event",
+      "runtime": "Nodejs24.11",
+      "handler": "index.main",
+      "timeout": 15,
+      "memorySize": 1024,
+      "installDependency": false,
+      "envVariables": {
+        "CLOUDBASE_APIKEY": "在 CloudBase 控制台创建的 API Key"
+      }
+    },
+    {
+      "name": "whisper",
+      "type": "Event",
+      "runtime": "Nodejs24.11",
+      "handler": "index.main",
+      "timeout": 15,
+      "memorySize": 1024,
+      "installDependency": false,
+      "envVariables": {
+        "CLOUDBASE_APIKEY": "在 CloudBase 控制台创建的 API Key"
+      }
+    },
+    {
+      "name": "reminder",
+      "type": "Event",
+      "runtime": "Nodejs24.11",
+      "handler": "index.main",
+      "timeout": 60,
+      "memorySize": 1024,
+      "installDependency": false,
+      "envVariables": {
+        "CLOUDBASE_APIKEY": "在 CloudBase 控制台创建的 API Key",
+        "REMINDER_ADMIN_KEY": "一个随机长口令（外部定时器调用 reminder 时使用）",
+        "WX_APPSECRET": "小程序 AppSecret（仅服务端，不要入库）"
+      }
+    }
+  ]
+}

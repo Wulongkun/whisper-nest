@@ -1,0 +1,125 @@
+<view class="app-page">
+  <view class="topbar" style="padding-top: {{layout.statusBarHeight}}px;">
+    <view class="topbar-inner" style="height: {{layout.navBarHeight}}px; padding-right: {{layout.capsuleSpace}}px;">
+      <view class="home-brand">
+        <image class="home-mark" src="/assets/icons/app-mark.png" mode="aspectFit" />
+        <view class="home-brand-text">
+          <view wx:if="{{ready}}" class="home-greeting">{{greetingText}}，{{user.nickname}}</view>
+          <view wx:else class="home-greeting">耳语小窝</view>
+          <view wx:if="{{ready}}" class="home-meta">{{dateText}} · {{dayText}}</view>
+          <view wx:else class="home-meta">把悄悄话，只说给你听</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="page-body page-with-nav home-body" style="padding-top: {{layout.headerHeight + 8}}px;">
+    <block wx:if="{{loading}}">
+      <view class="sk-hero skeleton"></view>
+      <view class="sk-banner skeleton"></view>
+      <view class="sk-note skeleton"></view>
+      <view class="sk-row skeleton"></view>
+    </block>
+
+    <view wx:elif="{{error}}" class="state-card home-state">
+      <image class="state-art" src="/assets/illustrations/mailbox.png" mode="aspectFit" />
+      <view class="state-title">小窝的门卡了一下</view>
+      <view class="state-desc">{{error}}</view>
+      <view class="state-actions">
+        <view class="primary-btn" bindtap="retry" hover-class="tap-hover">再试一次</view>
+      </view>
+    </view>
+
+    <block wx:else>
+      <view class="hero-card fade-up">
+        <view class="hero-glow hero-glow-a"></view>
+        <view class="hero-glow hero-glow-b"></view>
+        <view class="hero-copy">
+          <view class="hero-eyebrow">JUST FOR YOU TWO</view>
+          <view class="hero-title">有些话，
+只想悄悄说给你听。</view>
+          <view class="hero-desc">只属于你们两个人的小信箱</view>
+        </view>
+        <view class="hero-btn" bindtap="goWrite" hover-class="tap-hover">
+          <image class="hero-btn-icon" src="/assets/icons/nav-write.png" mode="aspectFit" />
+          <text>写封悄悄话</text>
+        </view>
+        <image class="hero-art" src="/assets/illustrations/hero-envelope.png" mode="widthFix" />
+      </view>
+
+      <view
+        wx:if="{{unread > 0}}"
+        class="unread-banner {{backlogUnread > 0 ? 'unread-banner-backlog' : ''}} fade-up"
+        bindtap="goUnread"
+        hover-class="tap-hover"
+      >
+        <view class="unread-icon-wrap">
+          <image class="unread-icon" src="/assets/icons/nav-inbox-active.png" mode="aspectFit" />
+          <view class="unread-ping"></view>
+        </view>
+        <view class="unread-text">
+          <view class="unread-title">{{unreadTitle}}</view>
+          <view class="unread-sub">{{unreadSub}}</view>
+        </view>
+        <view class="unread-go">去拆信 <text class="unread-arrow">→</text></view>
+      </view>
+
+      <view class="prompt-card fade-up">
+        <view class="tape tape-prompt"></view>
+        <view class="prompt-head">
+          <view class="prompt-label">
+            <text class="prompt-spark">✦</text>
+            <text>今天的悄悄话灵感</text>
+          </view>
+          <view class="prompt-en">TODAY'S WHISPER</view>
+        </view>
+        <view class="prompt-text">“{{prompt}}”</view>
+        <view class="prompt-foot">
+          <text class="prompt-hint">不知道写什么，就从这一句开始吧</text>
+          <view class="prompt-btn" bindtap="goPrompt" hover-class="tap-hover">
+            <text>就写这个</text>
+            <text class="prompt-btn-arrow">→</text>
+          </view>
+        </view>
+      </view>
+
+      <block wx:if="{{recent.length > 0}}">
+        <view class="section-head recent-head">
+          <text class="section-title">最近的悄悄话</text>
+          <view class="section-link" bindtap="goInbox" hover-class="tap-hover">
+            <text>全部</text>
+            <text class="section-link-arrow">→</text>
+          </view>
+        </view>
+
+        <view
+          wx:for="{{recent}}"
+          wx:key="id"
+          class="recent-item soft-card paper-{{item.theme}} fade-up"
+          data-id="{{item.id}}"
+          bindtap="openLetter"
+          hover-class="tap-hover"
+        >
+          <image class="recent-mood" src="{{item.moodImage}}" mode="aspectFit" />
+          <view class="recent-main">
+            <view class="recent-top">
+              <text class="recent-from">来自 {{partner.nickname}}</text>
+              <text class="recent-time">{{item.timeText}}</text>
+              <view wx:if="{{item.isUnread}}" class="recent-new">未拆</view>
+              <view wx:if="{{item.isHearted}}" class="recent-loved">
+                <image class="recent-loved-icon" src="/assets/icons/heart-fill.png" mode="aspectFit" />
+                <text>珍藏</text>
+              </view>
+            </view>
+            <view class="recent-text {{item.isUnread ? 'recent-text-mystery' : ''}}">{{item.excerpt}}</view>
+          </view>
+          <text class="recent-more">›</text>
+        </view>
+      </block>
+
+      <view class="home-footer">愿每一句真心，都被好好收藏。</view>
+    </block>
+  </view>
+
+  <bottom-nav current="home" unread="{{unread}}" />
+</view>

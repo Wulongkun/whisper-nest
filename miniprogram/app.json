@@ -1,0 +1,20 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/write/write",
+    "pages/inbox/inbox",
+    "pages/letter/letter",
+    "pages/us/us",
+    "pages/pair/pair"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "navigationBarTitleText": "耳语小窝",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FFF8F1",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFA0A6"/><stop offset=".55" stop-color="#FF7C8C"/><stop offset="1" stop-color="#F15F78"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="22%" cy="12%" r="78%">
+    <stop offset="0" stop-color="#FFFFFF" stop-opacity=".44"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="heartG" x1="0" y1="0" x2=".7" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFEADB"/>
+  </linearGradient>
+</defs>
+<rect width="1024" height="1024" fill="url(#bg)"/>
+<rect width="1024" height="1024" fill="url(#glow)"/>
+<circle cx="902" cy="880" r="236" fill="#FFD5C2" opacity=".28"/>
+<circle cx="96" cy="884" r="170" fill="#FFD5C2" opacity=".2"/>
+
+<!-- bunny ears peeking on the left -->
+<g transform="rotate(-14 330 244)">
+  <ellipse cx="330" cy="244" rx="52" ry="142" fill="#FFFDFB" stroke="#F1D7CE" stroke-width="10"/>
+  <ellipse cx="330" cy="258" rx="22" ry="94" fill="#FFC4D1"/>
+</g>
+<g transform="rotate(9 420 212)">
+  <ellipse cx="420" cy="212" rx="50" ry="138" fill="#FFFDFB" stroke="#F1D7CE" stroke-width="10"/>
+  <ellipse cx="420" cy="226" rx="21" ry="90" fill="#FFC4D1"/>
+</g>
+<!-- bear ears peeking on the right -->
+<circle cx="632" cy="282" r="68" fill="#D0936B"/><circle cx="632" cy="282" r="34" fill="#F5B69F"/>
+<circle cx="790" cy="262" r="64" fill="#D0936B"/><circle cx="790" cy="262" r="32" fill="#F5B69F"/>
+
+<!-- big heart -->
+<path d="M0 9 C-4 6 -19 -2 -19 -12 C-19 -19 -11 -23 -6 -20 C-3 -18 -1 -15 0 -12 C1 -15 3 -18 6 -20 C11 -23 19 -19 19 -12 C19 -2 4 6 0 9 Z" fill="#B43D56" opacity="0.2" transform="translate(512 590) rotate(-3) scale(13.6842) translate(0 7)"/>
+<path d="M0 9 C-4 6 -19 -2 -19 -12 C-19 -19 -11 -23 -6 -20 C-3 -18 -1 -15 0 -12 C1 -15 3 -18 6 -20 C11 -23 19 -19 19 -12 C19 -2 4 6 0 9 Z" fill="url(#heartG)" opacity="1" transform="translate(512 564) rotate(-3) scale(13.6842) translate(0 7)"/>
+<path d="M318 486 Q340 424 404 402" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" opacity=".72"/>
+<path d="M330 636 Q362 700 430 728" fill="none" stroke="#FFD9C6" stroke-width="12" stroke-linecap="round" opacity=".55"/>
+<path d="M0 9 C-4 6 -19 -2 -19 -12 C-19 -19 -11 -23 -6 -20 C-3 -18 -1 -15 0 -12 C1 -15 3 -18 6 -20 C11 -23 19 -19 19 -12 C19 -2 4 6 0 9 Z" fill="#FF7B8B" opacity="0.95" transform="translate(512 566) rotate(-3) scale(3.9474) translate(0 7)"/>
+<path d="M462 528 Q470 512 490 506" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" opacity=".5"/>
+
+<!-- sparkles -->
+<path d="M0 -10 Q1.8 -1.8 10 0 Q1.8 1.8 0 10 Q-1.8 1.8 -10 0 Q-1.8 -1.8 0 -10 Z" fill="#FFF3D2" opacity="0.96" transform="translate(828 160) rotate(0) scale(2.2000)"/>
+<path d="M0 -10 Q1.8 -1.8 10 0 Q1.8 1.8 0 10 Q-1.8 1.8 -10 0 Q-1.8 -1.8 0 -10 Z" fill="#FFFFFF" opacity="0.92" transform="translate(166 152) rotate(0) scale(1.6000)"/>
+<path d="M0 -10 Q1.8 -1.8 10 0 Q1.8 1.8 0 10 Q-1.8 1.8 -10 0 Q-1.8 -1.8 0 -10 Z" fill="#FFE9C4" opacity="0.9" transform="translate(902 440) rotate(0) scale(1.2000)"/>
+<path d="M0 -10 Q1.8 -1.8 10 0 Q1.8 1.8 0 10 Q-1.8 1.8 -10 0 Q-1.8 -1.8 0 -10 Z" fill="#FFFFFF" opacity="0.84" transform="translate(122 470) rotate(0) scale(1.1000)"/>
+<path d="M0 -10 Q1.8 -1.8 10 0 Q1.8 1.8 0 10 Q-1.8 1.8 -10 0 Q-1.8 -1.8 0 -10 Z" fill="#FFFFFF" opacity="0.8" transform="translate(850 820) rotate(0) scale(1.0000)"/>
+</svg>

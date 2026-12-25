@@ -1,0 +1,109 @@
+.nav-shell {
+  position: fixed;
+  left: 24rpx;
+  right: 24rpx;
+  bottom: calc(20rpx + env(safe-area-inset-bottom));
+  z-index: 200;
+}
+
+.nav-dock {
+  height: 126rpx;
+  padding: 14rpx;
+  border-radius: 52rpx;
+  background: rgba(255, 253, 250, 0.95);
+  border: 2rpx solid rgba(255, 255, 255, 0.98);
+  box-shadow: 0 18rpx 44rpx rgba(145, 88, 74, 0.2);
+  display: flex;
+  align-items: center;
+  -webkit-backdrop-filter: blur(24rpx);
+  backdrop-filter: blur(24rpx);
+}
+
+.nav-item {
+  flex: 1;
+  height: 96rpx;
+  border-radius: 36rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #9c827b;
+  font-size: 20rpx;
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-item-on {
+  background: #fff0ee;
+  color: #ef6072;
+}
+
+.nav-icon-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-icon {
+  width: 42rpx;
+  height: 42rpx;
+  margin-bottom: 2rpx;
+}
+
+.nav-label {
+  line-height: 1.25;
+  letter-spacing: 1rpx;
+}
+
+.nav-badge {
+  position: absolute;
+  top: -8rpx;
+  right: -20rpx;
+  min-width: 30rpx;
+  height: 30rpx;
+  padding: 0 7rpx;
+  border-radius: 999rpx;
+  background: #ff5d71;
+  border: 3rpx solid #fffdfa;
+  color: #ffffff;
+  font-size: 18rpx;
+  font-weight: 700;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-write {
+  width: 204rpx;
+  height: 96rpx;
+  margin: 0 6rpx;
+  border-radius: 36rpx;
+  background: linear-gradient(135deg, #ff939a 0%, #f46c7e 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 12rpx 24rpx rgba(243, 107, 125, 0.32);
+  transition: transform 0.14s ease, opacity 0.14s ease;
+}
+
+.nav-write-icon {
+  width: 38rpx;
+  height: 38rpx;
+  margin-right: 8rpx;
+}
+
+.nav-write-label {
+  font-size: 24rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+  white-space: nowrap;
+}
+
+.nav-press {
+  opacity: 0.86;
+  transform: scale(0.97);
+}

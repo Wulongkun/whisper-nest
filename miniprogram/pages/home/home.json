@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "耳语小窝",
+  "usingComponents": {
+    "bottom-nav": "/components/bottom-nav/index"
+  }
+}

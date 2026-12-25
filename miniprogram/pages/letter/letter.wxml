@@ -1,0 +1,147 @@
+<view class="letter-page" style="{{pageStyle}}">
+  <view wx:if="{{themeMeta}}" class="letter-orb letter-orb-a" style="background: {{themeMeta.glow}};"></view>
+  <view wx:if="{{themeMeta}}" class="letter-orb letter-orb-b" style="background: {{themeMeta.soft}};"></view>
+
+  <view class="topbar letter-topbar" style="padding-top: {{layout.statusBarHeight}}px;">
+    <view class="topbar-inner" style="height: {{layout.navBarHeight}}px; padding-right: {{layout.capsuleSpace}}px;">
+      <view class="back-btn" bindtap="goBack" hover-class="tap-hover">
+        <image class="back-icon" src="/assets/icons/arrow-left.png" mode="aspectFit" />
+      </view>
+      <text class="top-title letter-top-title">{{topTitle}}</text>
+    </view>
+  </view>
+
+  <view class="letter-body" style="padding-top: {{layout.headerHeight + 8}}px;">
+    <block wx:if="{{loading}}">
+      <view class="letter-loading">
+        <view class="skeleton letter-sk-kicker"></view>
+        <view class="skeleton letter-sk-sheet"></view>
+        <view class="skeleton letter-sk-line"></view>
+      </view>
+    </block>
+
+    <view wx:elif="{{error}}" class="state-card letter-state">
+      <image class="state-art" src="/assets/illustrations/mailbox.png" mode="aspectFit" />
+      <view class="state-title">这封信打不开</view>
+      <view class="state-desc">{{error}}</view>
+      <view class="state-actions">
+        <view class="primary-btn" bindtap="retry" hover-class="tap-hover">再试一次</view>
+      </view>
+      <view class="letter-state-back" bindtap="goInbox" hover-class="tap-hover">回到我们的信箱</view>
+    </view>
+
+    <view wx:elif="{{phase === 'sealed'}}" class="sealed-scene page-enter">
+      <view class="sealed-art-wrap" bindtap="openLetter" hover-class="sealed-press">
+        <image class="sealed-art" src="/assets/illustrations/sealed-envelope.png" mode="widthFix" />
+        <view class="sealed-avatar">
+          <image src="/assets/avatars/avatar-{{partner.avatarKey}}.png" mode="aspectFill" />
+        </view>
+        <view class="sealed-spark sealed-spark-a">
+          <image src="/assets/icons/heart-fill.png" mode="aspectFit" />
+        </view>
+        <view class="sealed-spark sealed-spark-b">
+          <image src="/assets/icons/heart-fill.png" mode="aspectFit" />
+        </view>
+      </view>
+
+      <view class="sealed-kicker">A LITTLE WHISPER FOR YOU</view>
+      <view class="sealed-title">{{partner.nickname}} 给你留了一封悄悄话</view>
+      <view class="sealed-sub">信还封着口呢，轻轻点开它吧。</view>
+
+      <view class="sealed-tap" bindtap="openLetter" hover-class="tap-hover">
+        <image class="sealed-tap-icon" src="/assets/icons/heart-white.png" mode="aspectFit" />
+        <text>轻轻拆开</text>
+      </view>
+      <view class="sealed-hint">拆开以后，这封信会被好好收进你的信箱</view>
+    </view>
+
+    <view wx:else class="paper-scene page-enter">
+      <view wx:if="{{revealed}}" class="reveal-sparks">
+        <image class="spark-heart spark-1" src="/assets/icons/heart-fill.png" mode="aspectFit" />
+        <image class="spark-heart spark-2" src="/assets/icons/heart-fill.png" mode="aspectFit" />
+        <image class="spark-heart spark-3" src="/assets/icons/heart-fill.png" mode="aspectFit" />
+        <image class="spark-heart spark-4" src="/assets/icons/heart-fill.png" mode="aspectFit" />
+        <image class="spark-heart spark-5" src="/assets/icons/heart-fill.png" mode="aspectFit" />
+      </view>
+
+      <view class="paper-kicker-row">
+        <text class="paper-kicker">A LETTER FOR YOU</text>
+        <view class="paper-mood-pill">
+          <image class="paper-mood-icon" src="{{moodImage}}" mode="aspectFit" />
+          <text>{{moodName}}</text>
+        </view>
+      </view>
+
+      <view class="letter-sheet paper-{{letter.theme}} {{revealed ? 'sheet-reveal' : ''}}">
+        <view class="sheet-tape"></view>
+        <view class="sheet-stamp">
+          <view class="stamp-inner">
+            <image src="/assets/icons/heart-fill.png" mode="aspectFit" />
+            <text>耳语</text>
+          </view>
+        </view>
+
+        <view class="sheet-head">
+          <view class="sheet-from">From · {{partner.nickname}}</view>
+          <view class="sheet-when">{{letterDateText}}</view>
+        </view>
+
+        <view class="sheet-salutation">To {{toName}}：</view>
+        <text class="sheet-content" user-select="{{true}}">{{letter.content}}</text>
+
+        <view class="sheet-sign">
+          <view class="sheet-sign-line"></view>
+          <text class="sheet-sign-name">—— {{partner.nickname}}</text>
+        </view>
+
+        <view class="sheet-stickers">
+          <view class="sheet-mood-read">
+            <image class="sheet-mood-read-icon" src="{{moodImage}}" mode="aspectFit" />
+            <text>此刻是 {{moodName}}</text>
+          </view>
+          <view class="sheet-seal">
+            <image src="/assets/icons/heart-fill.png" mode="aspectFit" />
+          </view>
+        </view>
+      </view>
+
+      <view class="paper-actions">
+        <view
+          class="heart-action {{letter.hearted ? 'heart-action-on' : ''}} {{heartPop ? 'heart-pop' : ''}}"
+          bindtap="onToggleHeart"
+          hover-class="tap-hover"
+        >
+          <image
+            class="heart-action-icon"
+            src="{{letter.hearted ? '/assets/icons/heart-fill.png' : '/assets/icons/heart-white.png'}}"
+            mode="aspectFit"
+          />
+          <text>{{letter.hearted ? '已经珍藏这封信' : '把这份心意珍藏起来'}}</text>
+        </view>
+
+        <view class="write-back" bindtap="goWrite" hover-class="tap-hover">
+          <image class="write-back-icon" src="/assets/icons/edit.png" mode="aspectFit" />
+          <text>也给 {{partner.nickname}} 写一封</text>
+        </view>
+
+        <view class="inbox-back" bindtap="goInbox" hover-class="tap-hover">回到我们的信箱</view>
+      </view>
+
+      <view class="paper-privacy">
+        <image class="paper-privacy-icon" src="/assets/icons/lock.png" mode="aspectFit" />
+        <text>这封信只属于你，不会出现在任何公开的地方</text>
+      </view>
+
+      <view wx:if="{{reminderConfigured}}" class="letter-reminder" bindtap="onSubscribeReminder" hover-class="tap-hover">
+        <image class="letter-reminder-icon" src="/assets/icons/notify-bell.png" mode="aspectFit" />
+        <view class="letter-reminder-copy">
+          <view class="letter-reminder-title">{{reminderSubscribed ? '来信提醒已开启' : '怕错过 TA 的下一封悄悄话？'}}</view>
+          <view class="letter-reminder-sub">{{reminderSubscribed ? '久未拆阅时，微信会提醒你回来看看' : '开启来信提醒，积压超过 ' + reminderBacklogHours + ' 小时会通知你'}}</view>
+        </view>
+        <view class="letter-reminder-action {{reminderSubscribed ? 'letter-reminder-action-on' : ''}}">
+          <text>{{subscribingReminder ? '开启中' : (reminderSubscribed ? '已开启' : '开启提醒')}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

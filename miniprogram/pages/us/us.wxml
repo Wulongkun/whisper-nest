@@ -1,0 +1,226 @@
+<view class="app-page">
+  <view class="topbar" style="padding-top: {{layout.statusBarHeight}}px;">
+    <view class="topbar-inner" style="height: {{layout.navBarHeight}}px; padding-right: {{layout.capsuleSpace}}px;">
+      <text class="top-title">我们的小窝</text>
+      <text wx:if="{{ready}}" class="top-subtitle">只属于你们两个人</text>
+    </view>
+  </view>
+
+  <view class="page-body page-with-nav us-body" style="padding-top: {{layout.headerHeight + 8}}px;">
+    <block wx:if="{{loading}}">
+      <view class="skeleton us-sk-hero"></view>
+      <view class="skeleton us-sk-stats"></view>
+      <view class="skeleton us-sk-card"></view>
+    </block>
+
+    <view wx:elif="{{error}}" class="state-card us-state">
+      <image class="state-art" src="/assets/illustrations/pair-hero.png" mode="aspectFit" />
+      <view class="state-title">小窝的门卡了一下</view>
+      <view class="state-desc">{{error}}</view>
+      <view class="state-actions">
+        <view class="primary-btn" bindtap="retry" hover-class="tap-hover">再试一次</view>
+      </view>
+    </view>
+
+    <block wx:else>
+      <view class="us-hero fade-up">
+        <view class="us-hero-art-wrap">
+          <image class="us-hero-art" src="/assets/illustrations/pair-hero.png" mode="widthFix" />
+        </view>
+        <view class="us-names">
+          <image class="us-name-avatar" src="/assets/avatars/avatar-{{user.avatarKey}}.png" mode="aspectFill" />
+          <text class="us-name">{{user.nickname}}</text>
+          <image class="us-name-heart" src="/assets/icons/heart-fill.png" mode="aspectFit" />
+          <text class="us-name">{{partner.nickname}}</text>
+          <image class="us-name-avatar" src="/assets/avatars/avatar-{{partner.avatarKey}}.png" mode="aspectFill" />
+        </view>
+        <view class="us-pill">
+          <text class="us-pill-symbol">{{relationSymbol}}</text>
+          <text>{{relationLabel}} · {{dayText}}</text>
+        </view>
+        <view class="us-start">{{startDateText}} 开始，只属于我们的小窝</view>
+      </view>
+
+      <view class="stats-card soft-card fade-up">
+        <view class="stat-item">
+          <view class="stat-value">
+            <text class="stat-num">{{stats.days}}</text>
+            <text class="stat-unit">天</text>
+          </view>
+          <view class="stat-label">{{relationDayPrefix}}的日子</view>
+        </view>
+        <view class="stat-item stat-divider">
+          <view class="stat-value">
+            <text class="stat-num">{{stats.received}}</text>
+            <text class="stat-unit">封</text>
+          </view>
+          <view class="stat-label">TA 的来信</view>
+        </view>
+        <view class="stat-item stat-divider">
+          <view class="stat-value">
+            <text class="stat-num">{{stats.sent}}</text>
+            <text class="stat-unit">封</text>
+          </view>
+          <view class="stat-label">我的寄出</view>
+        </view>
+      </view>
+
+      <view class="profile-card soft-card fade-up" bindtap="openEditProfile" hover-class="tap-hover">
+        <image class="profile-avatar" src="/assets/avatars/avatar-{{user.avatarKey}}.png" mode="aspectFill" />
+        <view class="profile-main">
+          <view class="profile-kicker">我的名片</view>
+          <view class="profile-name">{{user.nickname}}</view>
+        </view>
+        <view class="profile-edit">
+          <image src="/assets/icons/edit.png" mode="aspectFit" />
+          <text>编辑</text>
+        </view>
+      </view>
+
+      <view class="promise-card soft-card fade-up">
+        <view class="promise-head">
+          <text class="promise-title">只属于你们两个人的约定</text>
+          <text class="promise-en">JUST BETWEEN US</text>
+        </view>
+
+        <view class="promise-row">
+          <image class="promise-icon" src="/assets/icons/promise-secret.png" mode="aspectFit" />
+          <view class="promise-copy">
+            <view class="promise-row-title">没有广场，没有陌生人</view>
+            <view class="promise-row-desc">写下的悄悄话不会出现在任何公开的地方，也没有地方能被别人翻到。</view>
+          </view>
+        </view>
+
+        <view class="promise-row">
+          <image class="promise-icon" src="/assets/icons/promise-lock.png" mode="aspectFit" />
+          <view class="promise-copy">
+            <view class="promise-row-title">每一封，都只投递给 TA</view>
+            <view class="promise-row-desc">悄悄话只会进入对方一个人的信箱，其他人无法查看。寄出以后，你这边也不会留下正文副本。</view>
+          </view>
+        </view>
+
+        <view class="promise-row promise-row-last">
+          <image class="promise-icon" src="/assets/icons/promise-reset.png" mode="aspectFit" />
+          <view class="promise-copy">
+            <view class="promise-row-title">离开时，也干干净净</view>
+            <view class="promise-row-desc">解散小窝会一并清空这里的全部悄悄话，不会留下任何公开痕迹。</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="notify-card soft-card fade-up">
+        <view class="notify-main">
+          <image class="notify-icon" src="/assets/icons/notify-bell.png" mode="aspectFit" />
+          <view class="notify-copy">
+            <view class="notify-head">
+              <text class="notify-title">来信提醒</text>
+              <text class="notify-en">GENTLE REMINDER</text>
+            </view>
+            <view wx:if="{{!reminderConfigured}}" class="notify-desc">久未拆阅提醒需要先配置订阅消息模板 ID，配置后会自动生效。</view>
+            <view wx:elif="{{isDemo}}" class="notify-desc">当前是本地预览模式；开启云开发并部署 reminder 云函数后，积压超过 {{reminderBacklogHours}} 小时的来信会通过微信提醒你。</view>
+            <view wx:else class="notify-desc">当 TA 的悄悄话积压超过 {{reminderBacklogHours}} 小时还没拆，微信服务通知会提醒你回来看看。</view>
+          </view>
+        </view>
+        <view
+          class="notify-action {{(!reminderConfigured || isDemo || subscribingReminder) ? 'notify-action-disabled' : ''}} {{reminderSubscribed ? 'notify-action-done' : ''}}"
+          bindtap="onSubscribeReminder"
+          hover-class="tap-hover"
+        >
+          <image
+            wx:if="{{reminderConfigured && !isDemo}}"
+            class="notify-action-icon"
+            src="{{reminderSubscribed ? '/assets/icons/heart-fill.png' : '/assets/icons/notify-bell.png'}}"
+            mode="aspectFit"
+          />
+          <text>{{subscribingReminder ? '正在开启…' : (!reminderConfigured ? '暂未配置提醒模板' : (isDemo ? '云端模式生效' : (reminderSubscribed ? '提醒已开启 · 再次授权' : '开启来信提醒')))}}</text>
+        </view>
+        <view wx:if="{{reminderConfigured && !isDemo}}" class="notify-foot">{{reminderSubscribed ? '如果之后关闭了提醒，可以随时回来重新开启。' : '开启后，久未拆阅的悄悄话会通过微信服务通知提醒你。'}}</view>
+      </view>
+
+      <view wx:if="{{isDemo}}" class="mode-card fade-up">
+        <view class="mode-head">
+          <view class="mode-title-row">
+            <view class="mode-dot mode-dot-demo"></view>
+            <text class="mode-title">本地预览模式</text>
+          </view>
+          <text class="mode-badge">DEMO</text>
+        </view>
+        <view class="mode-desc">还没有配置云开发环境，当前的小窝和悄悄话只保存在这台设备上，用来预览界面和体验完整流程。</view>
+        <view class="demo-actions">
+          <view class="demo-action" bindtap="handleResetDemo" hover-class="tap-hover">重新体验配对流程</view>
+          <view class="demo-action demo-action-gap" bindtap="handleRestoreDemo" hover-class="tap-hover">恢复示例数据</view>
+        </view>
+      </view>
+
+      <view wx:else class="mode-card fade-up">
+        <view class="mode-head">
+          <view class="mode-title-row">
+            <view class="mode-dot mode-dot-cloud"></view>
+            <text class="mode-title">云端小窝已开启</text>
+          </view>
+          <image class="mode-lock" src="/assets/icons/promise-lock.png" mode="aspectFit" />
+        </view>
+        <view class="mode-desc">悄悄话通过云函数单独投递，数据库只允许服务端访问。只有配对成功的你和 TA，才能拆开彼此的信。</view>
+      </view>
+
+      <view class="dissolve-wrap">
+        <view class="dissolve-btn" bindtap="handleDissolve" hover-class="tap-hover">解散小窝</view>
+        <view class="dissolve-hint">解散会清空所有悄悄话，而且无法恢复</view>
+      </view>
+
+      <view class="us-footer">
+        <text>耳语小窝 v1.0.0</text>
+        <text class="us-footer-dot">·</text>
+        <text>把悄悄话，只说给你听</text>
+      </view>
+    </block>
+  </view>
+
+  <bottom-nav current="us" unread="{{unread}}" />
+
+  <view wx:if="{{editOpen}}" class="sheet-mask" bindtap="closeEditProfile" catchtouchmove="noop">
+    <view class="edit-sheet" catchtap="noop">
+      <view class="sheet-handle"></view>
+      <view class="edit-head">
+        <text class="edit-title">编辑我的名片</text>
+        <view class="edit-close" bindtap="closeEditProfile" hover-class="tap-hover">
+          <image src="/assets/icons/close.png" mode="aspectFit" />
+        </view>
+      </view>
+
+      <view class="edit-label">选一个喜欢的小头像</view>
+      <view class="edit-avatar-row">
+        <view
+          wx:for="{{avatars}}"
+          wx:key="key"
+          class="edit-avatar-option {{editAvatarKey === item.key ? 'edit-avatar-on' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="onEditAvatarTap"
+          hover-class="avatar-press"
+        >
+          <image class="edit-avatar-img" src="{{item.image}}" mode="aspectFill" />
+          <view wx:if="{{editAvatarKey === item.key}}" class="edit-avatar-check">
+            <image src="/assets/icons/check-white.png" mode="aspectFit" />
+          </view>
+        </view>
+      </view>
+
+      <view class="edit-label edit-label-gap">我的昵称</view>
+      <input
+        class="edit-input"
+        value="{{editNickname}}"
+        maxlength="12"
+        placeholder="输入你的昵称"
+        placeholder-style="color:#C3ADA6;"
+        confirm-type="done"
+        bindinput="onEditNicknameInput"
+        bindconfirm="saveProfile"
+      />
+      <view class="edit-tip">{{editNicknameLength}} / 12 个字</view>
+
+      <view class="primary-btn edit-save {{editSaving ? 'is-disabled' : ''}}" bindtap="saveProfile" hover-class="tap-hover">
+        {{editSaving ? '正在保存…' : '保存名片'}}
+      </view>
+    </view>
+  </view>
+</view>

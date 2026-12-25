@@ -1,0 +1,9 @@
+{
+  "name": "reminder",
+  "version": "2.0.0",
+  "description": "耳语小窝 - 积压未拆悄悄话的订阅消息提醒云函数（CloudBase 云函数 V2）",
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/node-sdk": "4.2.3"
+  }
+}
